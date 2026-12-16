@@ -37,17 +37,14 @@ nav button.active{background:#FFD700;color:#000}
 .filters input{flex:2;min-width:150px} .filters select{flex:1;min-width:120px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .product{background:#1a1a1a;border:1px solid #333;border-radius:16px;overflow:hidden;cursor:pointer}
-.product img,.product video{width:100%;height:auto;max-height:340px;object-fit:contain;background:#000;display:block}
+.product img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#000;display:block}
 .product div{padding:12px}
 .price{color:#00FF88;font-weight:900;font-size:18px}
 .chat-btn{width:100%;margin-top:10px;background:#00A651;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
 .buy2{width:100%;margin-top:8px;background:#FFD700;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
 .form{display:grid;gap:10px}
 .upload-box{border:2px dashed #00A651;border-radius:12px;padding:16px;text-align:center;background:#0a2a16;cursor:pointer}
-.upload-box img,.upload-box video{max-width:100%;max-height:320px;border-radius:10px;margin-top:10px;display:none;object-fit:contain}
-.video-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.video-btns label{background:#00A651;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:800;cursor:pointer;font-size:14px}
-.video-btns label:nth-child(2){background:#FFD700;color:#000}
+.upload-box img{max-width:100%;max-height:320px;border-radius:10px;margin-top:10px;display:none;object-fit:contain}
 footer{text-align:center;padding:20px;border-top:2px solid #00A651}
 .chat-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:200;flex-direction:column;height:100dvh}
 .chat-header{background:#00A651;padding:12px;display:flex;align-items:center;gap:8px}
@@ -64,22 +61,23 @@ footer{text-align:center;padding:20px;border-top:2px solid #00A651}
 .reward-progress div{background:#00A651;height:100%;transition:0.5s}
 .detail-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.95);z-index:150;overflow-y:auto;padding:0}
 .detail-wrap{max-width:600px;margin:0 auto;background:#111;min-height:100vh}
-.detail-wrap img,.detail-wrap video{width:100%;height:auto;max-height:520px;object-fit:contain;background:#000;display:block}
+.detail-wrap img{width:100%;height:auto;max-height:520px;object-fit:contain;background:#000;display:block}
 .detail-info{padding:16px}
 .detail-close{position:sticky;top:0;background:#00A651;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .detail-close button{border:0;background:#fff;color:#000;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.driver-card{background:#1a1a1a;border:1px solid #00A651;border-radius:12px;padding:12px;margin-bottom:10px}
 </style>
 </head>
 <body>
 <header><div class="logo">TinTon-<br><span>Chat</span></div>
-<nav><button id="btnSw" class="active" onclick="setLang('sw')">Kiswahili</button><button id="btnEn" onclick="setLang('en')">English</button><a href="#market" id="navMarket">Market</a><a href="#post" id="navPost">Post Bidhaa</a></nav></header>
+<nav><button id="btnSw" class="active" onclick="setLang('sw')">Kiswahili</button><button id="btnEn" onclick="setLang('en')">English</button><a href="#market" id="navMarket">Market</a><a href="#post" id="navPost">Post Bidhaa</a><a href="#driver" id="navDriver">🚚 Dereva</a></nav></header>
 <div class="top-banner" id="topBanner">🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥</div>
 <div class="hero"><h1 id="heroTitle">Soko, Chat na Cashback -<br>Sehemu Moja!</h1><p id="heroSub">Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.</p>
 <input id="phoneInput" placeholder="Weka namba yako - 07XX XXX XXX" style="padding:13px;border-radius:30px;width:100%;max-width:320px;margin-bottom:10px;background:#222;color:#fff;border:0"><br>
 <button class="btn" id="joinBtn" onclick="join()">👉 JOIN TINTON - JIUNGE SASA</button></div>
 <div class="section">
 <div class="advantage"><h2 id="whyTitle">⭐ Kwanini TinTon imetengenezwa?</h2><p id="whySub">Hii ni fursa ya kila mtu kukuza na kukua kiuchumi. TinTon inafanya kazi ya kuunganisha watu katika biashara zao na kuwafanya kuwa familia moja kibiashara, muuzaji na mnunuzi - wote!</p>
-<div class="advantage-grid"><div><b id="adv1T">🆓 POST BURE</b><p id="adv1D">Post bidhaa zako bure kabisa.</p></div><div><b id="adv2T">💰 CASHBACK</b><p id="adv2D">Nunua upate 3% - 5% kurudi kwenye Wallet.</p></div><div><b id="adv3T">🎬 VIDEO 180 SEC</b><p id="adv3D">Post video ya sekunde 180 ya bidhaa yako.</p></div></div>
+<div class="advantage-grid"><div><b id="adv1T">🆓 POST BURE</b><p id="adv1D">Post bidhaa zako bure kabisa.</p></div><div><b id="adv2T">💰 CASHBACK</b><p id="adv2D">Nunua upate 3% - 5% kurudi kwenye Wallet.</p></div><div><b id="adv3T">🚚 USAFIRI</b><p id="adv3D">Omba dereva akuletee bidhaa yako.</p></div></div>
 <button class="btn" style="margin-top:12px" id="startBuyBtn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Anza Kununua Sasa →</button></div>
 <div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <div class="reward-box">
@@ -103,14 +101,26 @@ footer{text-align:center;padding:20px;border-top:2px solid #00A651}
 <select id="pLoc" required><option value="">Chagua Mkoa - Inapatikana Wapi? *</option><option>Arusha</option><option>Dar es Salaam</option><option>Dodoma</option><option>Geita</option><option>Iringa</option><option>Kagera</option><option>Katavi</option><option>Kigoma</option><option>Kilimanjaro</option><option>Lindi</option><option>Manyara</option><option>Mara</option><option>Mbeya</option><option>Morogoro</option><option>Mtwara</option><option>Mwanza</option><option>Njombe</option><option>Pwani</option><option>Rukwa</option><option>Ruvuma</option><option>Shinyanga</option><option>Simiyu</option><option>Singida</option><option>Songwe</option><option>Tabora</option><option>Tanga</option><option>Unguja Kaskazini</option><option>Unguja Kusini</option><option>Mjini Magharibi</option><option>Pemba Kaskazini</option><option>Pemba Kusini</option></select>
 <input id="pPhone" placeholder="Namba ya Simu - 0755123456" required>
 <label class="upload-box">📸 <b id="picLabel">BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY</b><br><input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewImage(event)"><img id="previewImg"></label>
-<div style="border:2px dashed #FFD700;border-radius:12px;padding:16px;background:#2a2200;text-align:center">
-<b id="videoTitle">🎬 VIDEO YA BIDHAA - Sekunde 180 Mwisho (Dakika 3:00)</b><br><small id="videoSub">Chagua kutoka Gallery au Piga na Camera. Lazima iwe sekunde 180 au chini. Video kubwa zaidi ya 15MB itakataliwa.</small><br><br>
-<div class="video-btns"><label>🖼️ GALLERY VIDEO<input type="file" id="pVideoGallery" accept="video/*" style="display:none" onchange="handleVideo(event)"></label><label>📹 CAMERA VIDEO<input type="file" id="pVideoCam" accept="video/*" capture="user" style="display:none" onchange="handleVideo(event)"></label></div>
-<video id="previewVideo" controls playsinline preload="metadata" style="display:none;max-width:100%;margin-top:10px"></video><div id="videoInfo" style="font-size:13px;margin-top:8px;color:#FFD700"></div>
-</div>
 <textarea id="pDesc" placeholder="Maelezo kidogo..."></textarea>
 <button class="btn-green" type="submit" id="postBtn">Post Bidhaa Sasa - BURE →</button>
 </form></div>
+
+<div class="card" id="driver"><h2>🚚 Jisajili Kama Dereva - TinTon Usafiri</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:10px">Jaza fomu hii ili wateja waweze kukuona na kukupigia. Bei mtapatana wenyewe na mteja kwenye Chat - TinTon haiweki bei.</p>
+<form class="form" onsubmit="addDriver(event)">
+<input id="dName" placeholder="Jina Kamili *" required>
+<input id="dPhone" placeholder="Namba ya Simu - 0755123456 *" required>
+<select id="dLoc" required><option value="">Chagua Mkoa *</option><option>Arusha</option><option>Dar es Salaam</option><option>Dodoma</option><option>Geita</option><option>Iringa</option><option>Kagera</option><option>Katavi</option><option>Kigoma</option><option>Kilimanjaro</option><option>Lindi</option><option>Manyara</option><option>Mara</option><option>Mbeya</option><option>Morogoro</option><option>Mtwara</option><option>Mwanza</option><option>Njombe</option><option>Pwani</option><option>Rukwa</option><option>Ruvuma</option><option>Shinyanga</option><option>Simiyu</option><option>Singida</option><option>Songwe</option><option>Tabora</option><option>Tanga</option><option>Unguja Kaskazini</option><option>Unguja Kusini</option><option>Mjini Magharibi</option><option>Pemba Kaskazini</option><option>Pemba Kusini</option></select>
+<input id="dArea" placeholder="Sehemu unapoendesha - mfano: Sombetini, Arusha *" required>
+<select id="dType" required><option value="">Chagua Aina ya Usafiri *</option><option>Bodaboda</option><option>Bajaji</option><option>Gari Ndogo</option><option>Pickup</option><option>Fuso</option><option>Lori</option></select>
+<input id="dPlate" placeholder="Namba ya Usafiri - mfano: T123 ABC *" required>
+<button class="btn-green" type="submit">Jisajili Kama Dereva →</button>
+</form>
+<h3 style="margin-top:16px;margin-bottom:10px">🚚 Madereva Waliopo Sasa</h3>
+<div class="filters"><input id="driverSearch" placeholder="Tafuta dereva kwa sehemu..." oninput="renderDrivers()"><select id="driverLocFilter" onchange="renderDrivers()"><option value="">Mkoa Wote</option><option>Arusha</option><option>Dar es Salaam</option><option>Dodoma</option><option>Kilimanjaro</option><option>Mwanza</option><option>Morogoro</option><option>Mbeya</option><option>Tanga</option></select></div>
+<div id="driverList"></div>
+</div>
+
 </div>
 <footer>© 2026 TinTon-Chat Tanzania • Post BURE • Nunua Upate Cashback 🇹🇿</footer>
 <div class="detail-modal" id="detailModal"><div class="detail-wrap">
@@ -141,52 +151,32 @@ const firebaseConfig = {
   measurementId: "G-H6D9EEXCLX"
 };
 try{ firebase.initializeApp(firebaseConfig); var db = firebase.database(); }catch(e){ var db=null; console.log("Firebase error", e); }
-let tempImg="https://via.placeholder.com/400x300?text=TinTon"; let tempVideo=""; let wallet=Number(localStorage.getItem('tinton_wallet')||0); let currentLang='sw'; let MAX_VIDEO=180;
+let tempImg="https://via.placeholder.com/400x300?text=TinTon"; let wallet=Number(localStorage.getItem('tinton_wallet')||0); let currentLang='sw'; let MAX_VIDEO=180;
 let products=[
-{name:"iPhone 11 128GB",price:450000,cat:"Simu / Phones",loc:"Dar es Salaam",phone:"0755123456",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",video:"",desc:"Mpya, na charger"},
-{name:"Viatu vya Kike - Heels",price:35000,cat:"Viatu / Shoes",loc:"Arusha",phone:"0755123456",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800",video:"",desc:"Size 37-41"},
-{name:"Kitenge Original",price:25000,cat:"Nguo / Clothes",loc:"Moshi",phone:"0755123456",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800",video:"",desc:"Rangi zote zipo"}
+{name:"iPhone 11 128GB",price:450000,cat:"Simu / Phones",loc:"Dar es Salaam",phone:"0755123456",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",desc:"Mpya, na charger"},
+{name:"Viatu vya Kike - Heels",price:35000,cat:"Viatu / Shoes",loc:"Arusha",phone:"0755123456",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800",desc:"Size 37-41"},
+{name:"Kitenge Original",price:25000,cat:"Nguo / Clothes",loc:"Moshi",phone:"0755123456",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800",desc:"Rangi zote zipo"}
+];
+let drivers=[
+{name:"Juma M.",phone:"0755000111",loc:"Arusha",area:"Sombetini",type:"Bodaboda",plate:"T123 ABC"},
+{name:"Neema K.",phone:"0755000222",loc:"Arusha",area:"Njiro",type:"Bajaji",plate:"T456 DEF"}
 ];
 function saveWallet(){ localStorage.setItem('tinton_wallet', wallet); document.getElementById('walletBalance').innerText='TSh '+wallet.toLocaleString(); }
-const LANG={ sw:{heroTitle:"Soko, Chat na Cashback -<br>Sehemu Moja!",heroSub:"Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.",join:"👉 JOIN TINTON - JIUNGE SASA",whyTitle:"⭐ Kwanini TinTon imetengenezwa?",whySub:"Hii ni fursa ya kila mtu kukuza na kukua kiuchumi. TinTon inafanya kazi ya kuunganisha watu katika biashara zao na kuwafanya kuwa familia moja kibiashara, muuzaji na mnunuzi - wote!",adv1T:"🆓 POST BURE",adv1D:"Post bidhaa zako bure kabisa.",adv2T:"💰 CASHBACK",adv2D:"Nunua upate 3% - 5% kurudi kwenye Wallet.",adv3T:"🎬 VIDEO 180 SEC",adv3D:"Post video ya sekunde 180 ya bidhaa yako.",startBuy:"Anza Kununua Sasa →",walletTitle:"💰 TinTon Wallet Yangu",walletSub:"Cashback uliyopata baada ya kununua",withdraw:"Toa Pesa - Gawana 50/50",use:"Tumia Kununua",postTitle:"Post Bidhaa Yako - BURE Kabisa!",videoTitle:"🎬 VIDEO YA BIDHAA - Sekunde 180 Mwisho (Dakika 3:00)",videoSub:"Chagua kutoka Gallery au Piga na Camera. Lazima iwe sekunde 180 au chini.",postBtn:"Post Bidhaa Sasa - BURE →",topBanner:"🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥",navMarket:"Market",navPost:"Post Bidhaa"}, en:{heroTitle:"Market, Chat & Cashback -<br>All In One!",heroSub:"Buy and sell across Tanzania. Chat with seller inside TinTon and get money back after buying.",join:"👉 JOIN TINTON - JOIN NOW",whyTitle:"⭐ Why is TinTon being created?",whySub:"This is the great opportunity for everyone. TinTon is designed to connect people and their business, and to make them one business family - both the buyer and the seller!",adv1T:"🆓 FREE POST",adv1D:"Post your products completely free.",adv2T:"💰 CASHBACK",adv2D:"Buy and get 3% - 5% back to your Wallet.",adv3T:"🎬 VIDEO 180 SEC",adv3D:"Post 180 seconds video of your product.",startBuy:"Start Buying Now →",walletTitle:"💰 My TinTon Wallet",walletSub:"Cashback you got after buying",withdraw:"Withdraw - Split 50/50",use:"Use To Buy",postTitle:"Post Your Product - Completely FREE!",videoTitle:"🎬 PRODUCT VIDEO - Max 180 Seconds (3:00 Minutes)",videoSub:"Choose from Gallery or Record with Camera. Must be 180 seconds or less.",postBtn:"Post Product Now - FREE →",topBanner:"🔥 FREE POST • BUY GET CASHBACK • CHAT INSIDE TINTON 🔥",navMarket:"Market",navPost:"Post Product"} };
-function setLang(l){ currentLang=l; let t=LANG[l]; document.getElementById('btnSw').classList.toggle('active',l==='sw'); document.getElementById('btnEn').classList.toggle('active',l==='en'); document.getElementById('heroTitle').innerHTML=t.heroTitle; document.getElementById('heroSub').innerText=t.heroSub; document.getElementById('joinBtn').innerText=t.join; document.getElementById('whyTitle').innerText=t.whyTitle; document.getElementById('whySub').innerText=t.whySub; document.getElementById('adv1T').innerText=t.adv1T; document.getElementById('adv1D').innerText=t.adv1D; document.getElementById('adv2T').innerText=t.adv2T; document.getElementById('adv2D').innerText=t.adv2D; document.getElementById('adv3T').innerText=t.adv3T; document.getElementById('adv3D').innerText=t.adv3D; document.getElementById('startBuyBtn').innerText=t.startBuy; document.getElementById('walletTitle').innerText=t.walletTitle; document.getElementById('walletSub').innerText=t.walletSub; document.getElementById('withdrawBtn').innerText=t.withdraw; document.getElementById('useBtn').innerText=t.use; document.getElementById('postTitle').innerText=t.postTitle; document.getElementById('videoTitle').innerText=t.videoTitle; document.getElementById('videoSub').innerText=t.videoSub; document.getElementById('postBtn').innerText=t.postBtn; document.getElementById('topBanner').innerText=t.topBanner; document.getElementById('navMarket').innerText=t.navMarket; document.getElementById('navPost').innerText=t.navPost; render(); }
+const LANG={ sw:{heroTitle:"Soko, Chat na Cashback -<br>Sehemu Moja!",heroSub:"Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.",join:"👉 JOIN TINTON - JIUNGE SASA",whyTitle:"⭐ Kwanini TinTon imetengenezwa?",whySub:"Hii ni fursa ya kila mtu kukuza na kukua kiuchumi. TinTon inafanya kazi ya kuunganisha watu katika biashara zao na kuwafanya kuwa familia moja kibiashara, muuzaji na mnunuzi - wote!",adv1T:"🆓 POST BURE",adv1D:"Post bidhaa zako bure kabisa.",adv2T:"💰 CASHBACK",adv2D:"Nunua upate 3% - 5% kurudi kwenye Wallet.",adv3T:"🚚 USAFIRI",adv3D:"Omba dereva akuletee bidhaa yako.",startBuy:"Anza Kununua Sasa →",walletTitle:"💰 TinTon Wallet Yangu",walletSub:"Cashback uliyopata baada ya kununua",withdraw:"Toa Pesa - Gawana 50/50",use:"Tumia Kununua",postTitle:"Post Bidhaa Yako - BURE Kabisa!",postBtn:"Post Bidhaa Sasa - BURE →",topBanner:"🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥",navMarket:"Market",navPost:"Post Bidhaa",navDriver:"🚚 Dereva"}, en:{heroTitle:"Market, Chat & Cashback -<br>All In One!",heroSub:"Buy and sell across Tanzania. Chat with seller inside TinTon and get money back after buying.",join:"👉 JOIN TINTON - JOIN NOW",whyTitle:"⭐ Why is TinTon being created?",whySub:"This is the great opportunity for everyone. TinTon is designed to connect people and their business, and to make them one business family - both the buyer and the seller!",adv1T:"🆓 FREE POST",adv1D:"Post your products completely free.",adv2T:"💰 CASHBACK",adv2D:"Buy and get 3% - 5% back to your Wallet.",adv3T:"🚚 TRANSPORT",adv3D:"Request a driver to deliver your product.",startBuy:"Start Buying Now →",walletTitle:"💰 My TinTon Wallet",walletSub:"Cashback you got after buying",withdraw:"Withdraw - Split 50/50",use:"Use To Buy",postTitle:"Post Your Product - Completely FREE!",postBtn:"Post Product Now - FREE →",topBanner:"🔥 FREE POST • BUY GET CASHBACK • CHAT INSIDE TINTON 🔥",navMarket:"Market",navPost:"Post Product",navDriver:"🚚 Driver"} };
+function setLang(l){ currentLang=l; let t=LANG[l]; document.getElementById('btnSw').classList.toggle('active',l==='sw'); document.getElementById('btnEn').classList.toggle('active',l==='en'); document.getElementById('heroTitle').innerHTML=t.heroTitle; document.getElementById('heroSub').innerText=t.heroSub; document.getElementById('joinBtn').innerText=t.join; document.getElementById('whyTitle').innerText=t.whyTitle; document.getElementById('whySub').innerText=t.whySub; document.getElementById('adv1T').innerText=t.adv1T; document.getElementById('adv1D').innerText=t.adv1D; document.getElementById('adv2T').innerText=t.adv2T; document.getElementById('adv2D').innerText=t.adv2D; document.getElementById('adv3T').innerText=t.adv3T; document.getElementById('adv3D').innerText=t.adv3D; document.getElementById('startBuyBtn').innerText=t.startBuy; document.getElementById('walletTitle').innerText=t.walletTitle; document.getElementById('walletSub').innerText=t.walletSub; document.getElementById('withdrawBtn').innerText=t.withdraw; document.getElementById('useBtn').innerText=t.use; document.getElementById('postTitle').innerText=t.postTitle; document.getElementById('postBtn').innerText=t.postBtn; document.getElementById('topBanner').innerText=t.topBanner; document.getElementById('navMarket').innerText=t.navMarket; document.getElementById('navPost').innerText=t.navPost; document.getElementById('navDriver').innerText=t.navDriver; render(); renderDrivers(); }
 function calcCommission(price){ return price <= 500000 ? Math.round(price*0.03) : Math.round(price*0.05); }
 function previewImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){tempImg=r.result; let im=document.getElementById('previewImg'); im.src=tempImg; im.style.display='block';}; r.readAsDataURL(f);}
-function handleVideo(e){
-  let f=e.target.files[0]; if(!f) return;
-  if(f.size > 15*1024*1024){
-    alert('Video kubwa sana! Chagua video chini ya 15MB. Rekodi kwa quality ya chini (480p) au video fupi.');
-    e.target.value=''; return;
-  }
-  document.getElementById('videoInfo').innerText='⏳ Inapakia video...';
-  let r=new FileReader();
-  r.onload=function(){
-    tempVideo=r.result;
-    let v=document.getElementById('previewVideo');
-    v.src=tempVideo; v.style.display='block'; v.load();
-    v.onloadedmetadata=function(){
-      let dur=v.duration;
-      if(dur > MAX_VIDEO){
-        alert('Video ndefu! Zaidi ya sekunde 180');
-        tempVideo=""; v.src=""; v.style.display='none';
-        document.getElementById('videoInfo').innerText=''; e.target.value=''; return;
-      }
-      document.getElementById('videoInfo').innerText='✅ Video imekubalika: Sekunde '+Math.round(dur)+' / '+MAX_VIDEO+' - Bonyeza play kuijaribu';
-      v.play().catch(()=>{});
-    };
-    v.onerror=function(){ document.getElementById('videoInfo').innerText='⚠️ Simu imeshindwa kusoma hii video. Jaribu kurekodi mpya ndani ya TinTon.'; };
-  };
-  r.readAsDataURL(f);
-}
-function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)); document.getElementById('productGrid').innerHTML=list.map((p,idx)=>{let cb=calcCommission(p.price); let media=p.video ? `<video src="${p.video}" controls playsinline preload="metadata" loop></video>` : `<img src="${p.img}">`; return `<div class="product" onclick="openDetail(${products.indexOf(p)})">${media}<div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small>📍 ${p.loc} • ${p.cat}</small><br><span style="color:#FFD700;font-size:12px;font-weight:800">💰 Cashback: TSh ${cb.toLocaleString()}</span><br><small>${p.desc||''}</small><button class="chat-btn" onclick="event.stopPropagation(); openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="event.stopPropagation(); buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button></div></div>`}).join('')||'<p>Hakuna bidhaa.</p>';}
+function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)); document.getElementById('productGrid').innerHTML=list.map((p,idx)=>{let cb=calcCommission(p.price); return `<div class="product" onclick="openDetail(${products.indexOf(p)})"><img src="${p.img}"><div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small>📍 ${p.loc} • ${p.cat}</small><br><span style="color:#FFD700;font-size:12px;font-weight:800">💰 Cashback: TSh ${cb.toLocaleString()}</span><br><small>${p.desc||''}</small><button class="chat-btn" onclick="event.stopPropagation(); openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="event.stopPropagation(); buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button></div></div>`}).join('')||'<p>Hakuna bidhaa.</p>';}
 function buyNow(name,price){let cb=calcCommission(price); wallet+=cb; saveWallet(); alert('Hongera! Cashback TSh '+cb.toLocaleString()+' imeingia Wallet!'); window.scrollTo({top:0,behavior:'smooth'});}
 function withdraw(){ if(wallet<=0){alert('Bado huna Cashback. Nunua kwanza!');return;} let mine=Math.round(wallet*0.5); alert('Unatoa TSh '+wallet.toLocaleString()+'\nWewe: '+mine.toLocaleString()+'\nTinTon: '+(wallet-mine).toLocaleString()+'\n\nKwa sasa ni demo - pesa itatumwa baada ya Jumapili ukishathibitisha M-Pesa.'); wallet=0; saveWallet(); }
 function useWallet(){ if(wallet<=0){ alert('Bado huna pesa kwenye Wallet. Tazama tangazo kwanza upate TSh 30 au nunua upate Cashback!'); return; } alert('Una TSh '+wallet.toLocaleString()+' kwenye Wallet. Chagua bidhaa kwenye Market, ukinunua tutapunguza bei kwa kutumia Wallet yako!'); document.getElementById('market').scrollIntoView({behavior:'smooth'}); }
-function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,phone:document.getElementById('pPhone').value,img:tempImg,video:"",desc:document.getElementById('pDesc').value, time:Date.now()}; if(tempVideo && tempVideo.length < 800000){ p.video=tempVideo; } else if(tempVideo){ alert('Video kubwa sana kuhifadhiwa Firebase. Bidhaa itapostika na PICHA tu, video itaonekana kwenye simu hii. Kwa Jumapili tumia PICHA kwanza, video baadaye.'); } if(db){ db.ref('products').push(p).then(()=>{ alert('Hongera! Bidhaa yako imewekwa na imehifadhiwa Firebase - watu wote wanaiona sasa!'); }).catch(()=>{ alert('Bidhaa imewekwa kwenye simu hii (Firebase imeshindwa).'); }); } else { alert('Bidhaa imewekwa kwenye simu hii.'); } if(p.video) products.unshift(p); else { let pp={...p, video:tempVideo}; products.unshift(pp); } render(); e.target.reset(); document.getElementById('previewImg').style.display='none'; document.getElementById('previewVideo').style.display='none'; tempVideo=""; tempImg="https://via.placeholder.com/400x300?text=TinTon"; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,phone:document.getElementById('pPhone').value,img:tempImg,desc:document.getElementById('pDesc').value, time:Date.now()}; if(db){ db.ref('products').push(p).then(()=>{ alert('Hongera! Bidhaa yako imewekwa na imehifadhiwa Firebase - watu wote wanaiona sasa!'); }).catch(()=>{ alert('Bidhaa imewekwa kwenye simu hii (Firebase imeshindwa).'); }); } else { alert('Bidhaa imewekwa kwenye simu hii.'); } products.unshift(p); render(); e.target.reset(); document.getElementById('previewImg').style.display='none'; tempImg="https://via.placeholder.com/400x300?text=TinTon"; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function addDriver(e){e.preventDefault(); let d={name:document.getElementById('dName').value,phone:document.getElementById('dPhone').value,loc:document.getElementById('dLoc').value,area:document.getElementById('dArea').value,type:document.getElementById('dType').value,plate:document.getElementById('dPlate').value, time:Date.now()}; if(db){ db.ref('drivers').push(d).then(()=>{ alert('Hongera '+d.name+'! Umejisajili kama Dereva. Wateja sasa wanaweza kukuona.'); }).catch(()=>{ alert('Umejisajili kwenye simu hii.'); }); } else { alert('Hongera! Umejisajili kama Dereva.'); } drivers.unshift(d); renderDrivers(); e.target.reset(); document.getElementById('driver').scrollIntoView({behavior:'smooth'});}
+function renderDrivers(){let s=(document.getElementById('driverSearch')?document.getElementById('driverSearch').value.toLowerCase():''); let l=(document.getElementById('driverLocFilter')?document.getElementById('driverLocFilter').value:''); let list=drivers.filter(d=>(!s||d.area.toLowerCase().includes(s)||d.name.toLowerCase().includes(s))&&(!l||d.loc===l)); document.getElementById('driverList').innerHTML=list.map(d=>`<div class="driver-card"><b>🚚 ${d.name} - ${d.type}</b><br><small>📍 ${d.area}, ${d.loc} • Usafiri: ${d.plate}</small><br><small>📞 ${d.phone}</small><br><span style="color:#FFD700;font-size:12px;font-weight:800">💬 Bei mtapatana na mteja kwenye Chat</span><br><button class="chat-btn" onclick="openChat('${d.name}','Ombi la Usafiri - ${d.type} ${d.area}','https://via.placeholder.com/40')">💬 Chat na Dereva - Patana Bei</button></div>`).join('')||'<p>Hakuna dereva hapa bado. Kuwa wa kwanza kujisajili!</p>';}
 function openChat(name,prod,img){document.getElementById('chatModal').style.display='flex'; document.getElementById('chatName').innerText=name; document.getElementById('chatProduct').innerText=prod||''; if(img) document.getElementById('chatAvatar').src=img;}
 function closeChat(){document.getElementById('chatModal').style.display='none';}
 function join(){let ph=document.getElementById('phoneInput').value; if(!ph){alert('Weka namba yako kwanza');return} localStorage.setItem('tinton_phone', ph); if(db){ try{ db.ref('users').push({phone:ph, time:new Date().toLocaleString()}); }catch(e){} } alert('Karibu TinTon! '+ph); }
-function openDetail(i){ let p=products[i]; if(!p) return; document.getElementById('detailTop').innerText='🛍️ '+p.name; let cb=calcCommission(p.price); let media = p.video ? `<video src="${p.video}" controls autoplay playsinline></video>` : `<img src="${p.img}">`; document.getElementById('detailMedia').innerHTML=media; document.getElementById('detailInfo').innerHTML=`<h2>${p.name}</h2><p class="price" style="font-size:24px;margin:8px 0">TSh ${p.price.toLocaleString()}</p><p>📍 ${p.loc} • ${p.cat}</p><p style="color:#FFD700;font-weight:800;margin:6px 0">💰 Cashback: TSh ${cb.toLocaleString()}</p><p style="margin:10px 0;line-height:1.5">${p.desc||'Hakuna maelezo zaidi.'}</p><p>📞 Muuzaji: ${p.phone||''}</p><button class="chat-btn" onclick="closeDetail(); openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button><p style="font-size:12px;color:#aaa;margin-top:10px;text-align:center">Picha inaonekana kamili - haijakatwa</p>`; document.getElementById('detailModal').style.display='block'; document.body.style.overflow='hidden'; }
+function openDetail(i){ let p=products[i]; if(!p) return; document.getElementById('detailTop').innerText='🛍️ '+p.name; let cb=calcCommission(p.price); document.getElementById('detailMedia').innerHTML=`<img src="${p.img}">`; document.getElementById('detailInfo').innerHTML=`<h2>${p.name}</h2><p class="price" style="font-size:24px;margin:8px 0">TSh ${p.price.toLocaleString()}</p><p>📍 ${p.loc} • ${p.cat}</p><p style="color:#FFD700;font-weight:800;margin:6px 0">💰 Cashback: TSh ${cb.toLocaleString()}</p><p style="margin:10px 0;line-height:1.5">${p.desc||'Hakuna maelezo zaidi.'}</p><p>📞 Muuzaji: ${p.phone||''}</p><button class="chat-btn" onclick="closeDetail(); openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button><p style="font-size:12px;color:#aaa;margin-top:10px;text-align:center">Picha inaonekana kamili - haijakatwa</p>`; document.getElementById('detailModal').style.display='block'; document.body.style.overflow='hidden'; }
 function closeDetail(){ document.getElementById('detailModal').style.display='none'; document.body.style.overflow=''; }
 const REWARD_TOTAL=100; const REWARD_USER=30; const REWARD_OWNER=70; const MAX_PER_DAY=10; const COOLDOWN_MIN=25;
 function getTodayKey(){ return new Date().toISOString().slice(0,10); }
@@ -222,10 +212,19 @@ if(db){
       render();
     }
   });
+  db.ref('drivers').on('value', (snap)=>{
+    let val = snap.val();
+    if(val){
+      let fbDrivers = Object.values(val).sort((a,b)=>(b.time||0)-(a.time||0));
+      let base = drivers.filter(d=> !fbDrivers.find(f=>f.phone===d.phone));
+      drivers = [...fbDrivers, ...base];
+      renderDrivers();
+    }
+  });
 }
 document.getElementById('walletBalance').innerText='TSh '+wallet.toLocaleString();
 let savedPhone = localStorage.getItem('tinton_phone'); if(savedPhone) document.getElementById('phoneInput').value=savedPhone;
-render(); updateRewardUI(); updateRewardTimer();
+render(); renderDrivers(); updateRewardUI(); updateRewardTimer();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
